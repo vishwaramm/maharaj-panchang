@@ -6,145 +6,26 @@ import datetime as _dt
 from typing import Any
 
 import legacy_panchanga
+from calendar_db import reference_value
 
 from .locations import resolve_city, timezone_offset_hours_for_datetime
 from .utils import parse_birth_datetime, parse_fixed_or_iana_timezone
 
-CTA_EMAIL = "info@thehindusociety.com"
+CTA_EMAIL = reference_value("guidance.consultation_email")
 
-_WEEKDAY_NAMES = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-]
+_WEEKDAY_NAMES = reference_value("guidance.weekday_names")
 
-_TITHI_NAMES = [
-    "Pratipada",
-    "Dvitiya",
-    "Tritiya",
-    "Chaturthi",
-    "Panchami",
-    "Shashthi",
-    "Saptami",
-    "Ashtami",
-    "Navami",
-    "Dashami",
-    "Ekadashi",
-    "Dvadashi",
-    "Trayodashi",
-    "Chaturdashi",
-    "Purnima",
-    "Pratipada",
-    "Dvitiya",
-    "Tritiya",
-    "Chaturthi",
-    "Panchami",
-    "Shashthi",
-    "Saptami",
-    "Ashtami",
-    "Navami",
-    "Dashami",
-    "Ekadashi",
-    "Dvadashi",
-    "Trayodashi",
-    "Chaturdashi",
-    "Amavasya",
-]
+_TITHI_NAMES = reference_value("guidance.tithi_names")
 
-_NAKSHATRA_NAMES = [
-    "Ashwini",
-    "Bharani",
-    "Krittika",
-    "Rohini",
-    "Mrigashirsha",
-    "Ardra",
-    "Punarvasu",
-    "Pushya",
-    "Ashlesha",
-    "Magha",
-    "Purva Phalguni",
-    "Uttara Phalguni",
-    "Hasta",
-    "Chitra",
-    "Swati",
-    "Vishakha",
-    "Anuradha",
-    "Jyeshtha",
-    "Mula",
-    "Purva Ashadha",
-    "Uttara Ashadha",
-    "Shravana",
-    "Dhanishtha",
-    "Shatabhisha",
-    "Purva Bhadrapada",
-    "Uttara Bhadrapada",
-    "Revati",
-]
+_NAKSHATRA_NAMES = reference_value("guidance.nakshatra_names")
 
-_YOGA_NAMES = [
-    "Vishkambha",
-    "Priti",
-    "Ayushman",
-    "Saubhagya",
-    "Shobhana",
-    "Atiganda",
-    "Sukarma",
-    "Dhriti",
-    "Shoola",
-    "Ganda",
-    "Vriddhi",
-    "Dhruva",
-    "Vyaghata",
-    "Harshana",
-    "Vajra",
-    "Siddhi",
-    "Vyatipata",
-    "Variyana",
-    "Parigha",
-    "Shiva",
-    "Siddha",
-    "Sadhya",
-    "Shubha",
-    "Shukla",
-    "Brahma",
-    "Indra",
-    "Vaidhriti",
-]
+_YOGA_NAMES = reference_value("guidance.yoga_names")
 
-_KARANA_NAMES = [
-    "Kimstughna",
-    "Bava",
-    "Balava",
-    "Kaulava",
-    "Taitila",
-    "Garaja",
-    "Vanija",
-    "Vishti",
-    "Shakuni",
-    "Chatushpada",
-    "Naga",
-]
+_KARANA_NAMES = reference_value("guidance.karana_names")
 
-_MAASA_NAMES = [
-    "Chaitra",
-    "Vaishakha",
-    "Jyeshtha",
-    "Ashadha",
-    "Shravana",
-    "Bhadrapada",
-    "Ashwin",
-    "Kartika",
-    "Margashirsha",
-    "Pausha",
-    "Magha",
-    "Phalguna",
-]
+_MAASA_NAMES = reference_value("guidance.maasa_names")
 
-_RITU_NAMES = ["Vasanta", "Grishma", "Varsha", "Sharad", "Hemanta", "Shishira"]
+_RITU_NAMES = reference_value("guidance.ritu_names")
 
 
 def _normalize(value: str) -> str:
@@ -405,7 +286,6 @@ def _build_day_windows(sunrise: Any, sunset: Any, weekday_index: int) -> tuple[l
 
 
 def _build_recommendations(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
-    tithi_name = str(snapshot.get("tithi", {}).get("current", "")).lower()
     yoga_name = str(snapshot.get("yoga", {}).get("current", "")).lower()
     karana_name = str(snapshot.get("karana", {}).get("current", "")).lower()
     weekday = str(snapshot.get("weekday", "Unavailable"))
@@ -421,16 +301,7 @@ def _build_recommendations(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
         "Try not to begin major new commitments during Rahu Kalam or Yamaganda unless family custom says otherwise.",
     ]
 
-    observance = [inferFastingRelevance(snapshot)]
-
-    if "ekadashi" in tithi_name:
-        favorable.append("Keep the day lighter and more sattvic if you observe Ekadashi through japa, vrata, or simpler meals.")
-    if "amavasya" in tithi_name:
-        favorable.append("Amavasya often favors quieter worship, remembrance, and pitri-oriented prayer over outward celebration.")
-    if "purnima" in tithi_name:
-        favorable.append("Purnima supports fuller worship, stotra recitation, and devotional gathering when practical.")
-    if "chaturthi" in tithi_name:
-        favorable.append("Chaturthi is a natural day for Ganesha prayer, obstacle-clearing sankalpas, and tidy beginnings.")
+    observance = ["Consult a tradition-specific calendar to confirm observance dates and fasting windows."]
 
     if any(term in yoga_name for term in ["siddha", "shubha", "brahma"]):
         favorable.append(f"{snapshot.get('yoga', {}).get('current', 'The current yoga')} is traditionally read as supportive for clear effort, study, and constructive work.")
@@ -509,8 +380,8 @@ def _summarize_panchang_result(
                 "karana": {"current": karana},
             }
         ),
-        "sourceLabel": "drikpanchangAPI",
-        "sourceUrl": "http://127.0.0.1:5000/health",
+        "sourceLabel": "Maharaj Panchang",
+        "sourceUrl": reference_value("guidance.source_url"),
     }
     return {
         "input": {

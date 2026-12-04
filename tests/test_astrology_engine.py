@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -226,6 +228,30 @@ class ApiTests(unittest.TestCase):
         response = self.client.get("/api/v1/panchang")
         self.assertEqual(response.status_code, 400)
         self.assertIn("date is required", response.json()["detail"])
+
+    def test_legacy_daily_request_returns_calendar_without_birth_details(self):
+        fixture = sample_panchang_response()
+        with patch("legacy_http.read_calculation", return_value=None), patch(
+            "astrology.service.DEFAULT_ASTROLOGY_SERVICE.panchang_engine.calculate", return_value=fixture
+        ) as calculate:
+            response = self.client.get(
+                "/api/v1/panchang?date=2026-12-03&latitude=40.7128&longitude=-74.006&timezone=-5"
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), fixture["panchang"])
+        calculate.assert_called_once()
+
+    def test_panchang_summary_does_not_infer_fasting_from_tithi(self):
+        from astrology.personal_guidance import summarize_panchang_result
+
+        fixture = sample_panchang_response()
+        fixture["panchang"]["Tithi"] = [11, [12, 0, 0]]
+        result = summarize_panchang_result(
+            fixture, date_label="January 23, 2025", location_label="New Delhi",
+            city="New Delhi", country="India", timezone_name="Asia/Kolkata",
+        )
+        note = next(item for item in result["panchang"]["recommendations"] if item["title"] == "Observance Note")
+        self.assertIn("confirm observance dates", note["items"][0])
 
     def test_new_birth_chart_route_is_registered(self):
         with patch("astrology.http.DEFAULT_ASTROLOGY_SERVICE.build_birth_chart", return_value=sample_birth_chart_response({"ok": True})):

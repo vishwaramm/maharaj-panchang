@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+from datetime import date
+from math import isfinite
 
 from fastapi import APIRouter, HTTPException, Request
 
 import legacy_panchanga
+from calendar_db import read_calculation
 from astrology.service import DEFAULT_ASTROLOGY_SERVICE
 
 router = APIRouter(tags=["legacy"])
@@ -30,10 +33,31 @@ def _detail_from_exception(exc: ValueError) -> str:
     return str(value)
 
 
+# Bump when changing the calculator, ephemeris data, or timing conventions.
+CALCULATION_VERSION = "legacy-swiss-v1"
+
+
+def calculated_day_key(payload: dict):
+    try:
+        day = date.fromisoformat(str(payload["date"])).isoformat()
+        latitude, longitude, offset = (float(payload[name]) for name in ("latitude", "longitude", "timezone"))
+        if not all(map(isfinite, (latitude, longitude, offset))):
+            return None
+        return day, latitude, longitude, offset, CALCULATION_VERSION
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 @router.get("/api/v1/panchang")
 async def get_panchang(request: Request):
     try:
         payload = await _payload_from_request(request)
+        if not (payload.get("birth_date") or payload.get("birth_datetime")):
+            key = calculated_day_key(payload)
+            stored = read_calculation(key) if key else None
+            if stored is not None:
+                return stored
+            return DEFAULT_ASTROLOGY_SERVICE.panchang_engine.calculate(payload)["panchang"]
         return DEFAULT_ASTROLOGY_SERVICE.build_panchang(payload)
     except KeyError as exc:
         raise HTTPException(status_code=400, detail=f"missing required field: {exc.args[0]}")

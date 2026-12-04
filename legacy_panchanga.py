@@ -1,9 +1,10 @@
 import datetime
-import csv
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from typing import Any, Callable, Dict, List
+
+from calendar_db import iter_cities, reference_value
 
 DRIK_PANCHANGA_PATH = Path(__file__).resolve().parent / "drik-panchanga"
 if str(DRIK_PANCHANGA_PATH) not in sys.path:
@@ -12,77 +13,17 @@ if str(DRIK_PANCHANGA_PATH) not in sys.path:
 panchanga = None
 swe = None
 
-NAKSHATRA_NAMES = [
-    "Ashwini",
-    "Bharani",
-    "Krittika",
-    "Rohini",
-    "Mrigashirsha",
-    "Ardra",
-    "Punarvasu",
-    "Pushya",
-    "Ashlesha",
-    "Magha",
-    "Purva Phalguni",
-    "Uttara Phalguni",
-    "Hasta",
-    "Chitra",
-    "Swati",
-    "Vishakha",
-    "Anuradha",
-    "Jyeshtha",
-    "Mula",
-    "Purva Ashadha",
-    "Uttara Ashadha",
-    "Shravana",
-    "Dhanishta",
-    "Shatabhisha",
-    "Purva Bhadrapada",
-    "Uttara Bhadrapada",
-    "Revati",
-]
+NAKSHATRA_NAMES = reference_value("legacy.nakshatra_names")
 
-NAKSHATRA_PADA_SYLLABLES = {
-    "Ashwini": ["Chu", "Che", "Cho", "La"],
-    "Bharani": ["Li", "Lu", "Le", "Lo"],
-    "Krittika": ["A", "I", "U", "E"],
-    "Rohini": ["O", "Va", "Vi", "Vu"],
-    "Mrigashirsha": ["Ve", "Vo", "Ka", "Ki"],
-    "Ardra": ["Ku", "Gha", "Na", "Cha"],
-    "Punarvasu": ["Ke", "Ko", "Ha", "Hi"],
-    "Pushya": ["Hu", "He", "Ho", "Da"],
-    "Ashlesha": ["Di", "Du", "De", "Do"],
-    "Magha": ["Ma", "Mi", "Mu", "Me"],
-    "Purva Phalguni": ["Mo", "Ta", "Ti", "Tu"],
-    "Uttara Phalguni": ["Te", "To", "Pa", "Pi"],
-    "Hasta": ["Pu", "Sha", "Na", "Tha"],
-    "Chitra": ["Pe", "Po", "Ra", "Ri"],
-    "Swati": ["Ru", "Re", "Ro", "Ta"],
-    "Vishakha": ["Ti", "Tu", "Te", "To"],
-    "Anuradha": ["Na", "Ni", "Nu", "Ne"],
-    "Jyeshtha": ["No", "Ya", "Yi", "Yu"],
-    "Mula": ["Ye", "Yo", "Bha", "Bhi"],
-    "Purva Ashadha": ["Bhu", "Dha", "Pha", "Dha"],
-    "Uttara Ashadha": ["Bhe", "Bho", "Ja", "Ji"],
-    "Shravana": ["Ju", "Je", "Jo", "Khi"],
-    "Dhanishta": ["Ga", "Gi", "Gu", "Ge"],
-    "Shatabhisha": ["Go", "Sa", "Si", "Su"],
-    "Purva Bhadrapada": ["Se", "So", "Da", "Di"],
-    "Uttara Bhadrapada": ["Du", "Tha", "Jha", "Da"],
-    "Revati": ["De", "Do", "Cha", "Chi"],
-}
+NAKSHATRA_PADA_SYLLABLES = reference_value("legacy.nakshatra_pada_syllables")
 
-CITIES_CSV_PATH = DRIK_PANCHANGA_PATH / "cities.csv"
 ISO3166_TAB_PATH = Path("/usr/share/zoneinfo/iso3166.tab")
 ZONE_TAB_PATH = Path("/usr/share/zoneinfo/zone.tab")
 _CITIES_INDEX: Dict[str, List[Dict[str, Any]]] = {}
 _COUNTRY_CITY_INDEX: Dict[str, List[Dict[str, Any]]] = {}
 _TIMEZONE_COUNTRY_INDEX: Dict[str, str] = {}
 
-CONTEXT_TOKEN_ALIASES = {
-    "trinidad": ["port_of_spain", "port", "spain", "trinidad", "tobago"],
-    "tobago": ["port_of_spain", "port", "spain", "trinidad", "tobago"],
-}
+CONTEXT_TOKEN_ALIASES = reference_value("legacy.context_token_aliases")
 
 
 def _require_astrology_dependencies():
@@ -95,7 +36,7 @@ def _require_astrology_dependencies():
         import swisseph as loaded_swe
     except ModuleNotFoundError as exc:
         raise ValueError(
-            "astrology dependencies are not installed on the drikpanchangAPI server"
+            "astrology dependencies are not installed on the Maharaj Panchang server"
         ) from exc
 
     panchanga = loaded_panchanga
@@ -191,28 +132,18 @@ def _load_cities_index():
     if _CITIES_INDEX and _COUNTRY_CITY_INDEX:
         return
 
-    if not CITIES_CSV_PATH.exists():
-        raise ValueError("cities.csv not found in drik-panchanga folder")
-
     index: Dict[str, List[Dict[str, Any]]] = {}
     country_index: Dict[str, List[Dict[str, Any]]] = {}
-    with CITIES_CSV_PATH.open("r", encoding="utf-8") as city_file:
-        reader = csv.reader(city_file, delimiter=":")
-        for row in reader:
-            if len(row) != 4:
-                continue
-            city_name, latitude, longitude, timezone_name = row
-            city_entry = {
-                "city": city_name,
-                "latitude": float(latitude),
-                "longitude": float(longitude),
-                "timezone_name": timezone_name,
-                "country": _country_from_timezone(timezone_name),
-            }
-            key = _normalize_city_name(city_name)
-            index.setdefault(key, []).append(city_entry)
-            country_key = _normalize_city_name(city_entry["country"])
-            country_index.setdefault(country_key, []).append(city_entry)
+    for city_name, latitude, longitude, timezone_name in iter_cities():
+        entry = {
+            "city": city_name,
+            "latitude": latitude,
+            "longitude": longitude,
+            "timezone_name": timezone_name,
+            "country": _country_from_timezone(timezone_name),
+        }
+        index.setdefault(_normalize_city_name(city_name), []).append(entry)
+        country_index.setdefault(_normalize_city_name(entry["country"]), []).append(entry)
 
     _CITIES_INDEX = index
     _COUNTRY_CITY_INDEX = country_index
