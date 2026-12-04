@@ -1,4 +1,4 @@
-# drikpanchangAPI
+# Maharaj Panchang
 
 FastAPI service built on top of the `drik-panchanga` library and a clean-room astrology engine.
 
@@ -440,3 +440,94 @@ curl -X POST "http://127.0.0.1:5050/api/v1/naming/letters/by-city" \
 
 - This project depends on the bundled `drik-panchanga` source as a submodule-like folder.
 - Swiss Ephemeris API compatibility fixes were applied in `drik-panchanga/panchanga.py` for current `pyswisseph`.
+
+## Maharaj Panchang database
+
+Maharaj Panchang owns its SQLite database. It has no dependency on a website
+database. Local runs default to `var/maharaj-panchang.sqlite3`. Set
+`MAHARAJ_PANCHANG_DB` to use another file. Compose uses the
+`maharaj-panchang-data` volume. Use SQLite's online backup command or API to
+back up the live database, including transactions held in the WAL.
+
+The first startup seeds the reference tables with the repository's existing
+city names, coordinates and timezones, Panchang terminology, naming syllables,
+and calendar configuration. The CSV and reference JSON are bootstrap inputs.
+For production changes to seeded configuration, add a versioned migration to
+`calendar_db.py`. The existing calculator formulas and astrological rule
+logic remain versioned as source code.
+
+### Calculated astronomy
+
+Precompute selected legacy calculations with
+`python calendar_calculate.py calculation-requests.json`. The input is a
+JSON array of entries with `date` (YYYY-MM-DD), `latitude`, `longitude`, and
+`timezone` (the date-appropriate numeric UTC offset for the legacy API).
+The database stores the full calculation response under the date, exact
+coordinates, UTC offset, and calculator version. Identical requests to the
+existing `/api/v1/panchang` endpoint use stored results. Unprepared requests
+still run the calculator without creating unbounded database rows. Increase
+the calculation version when timing formulas or ephemeris data change.
+
+### Calculated observances and reviewed overrides
+
+`GET /api/v1/maharaj-panchang/daily` first checks separately reviewed records keyed
+by local date, exact coordinates, IANA timezone, convention, tradition,
+language, and schema version. Query parameters are `date`, `lat`, `lng`,
+`timezone`, `convention=purnimanta` (or `amanta`), `tradition=general` (or `gaudiya` for Ekadashi), `language=en`, and
+`schema=daily-guide-v1`. An unsupported context returns 422. When a current reviewed record is
+unavailable, the API calculates the Panchang and the supported observances.
+Polar conditions without a local sunrise or sunset return 404.
+
+`GET /api/v1/maharaj-panchang/observances` lists the religious catalog with
+`hasCalculation` to distinguish entries with a supported date rule. The
+catalog contains named tyohar, vrats, jayantis and sacred days with preparation
+suggestions. The rule migration loads recurring lunar rules into SQLite.
+There are no city-date rows in the seed. Each rule has a public reference.
+The allocator evaluates Lahiri/Swiss Ephemeris astronomy at location-specific
+sunrise, sunset, madhyahna, pradosha or nishita. It skips intercalary lunar
+months for annual observances and declines unresolved edge cases. The
+Purnimanta label Kartik Amavasya corresponds to Ashwin Amavasya in the
+Amanta rule key used by the calculator.
+
+Calculated entries carry `reviewStatus=calculated`. All four Navratri starts, 24 regular and two Adhika Ekadashi names,
+both Pradosh and Chaturthi fortnights, and Kalashtami including the annual
+Kalabhairav Jayanti are backed by rules. Navratri starts use morning Pratipada
+overlap, including a Pratipada that begins and ends between sunrises.
+Vinayaka uses Madhyahna and Sankashti uses moonrise within the Hindu day.
+Kalashtami checks Ashtami in the night beyond Pradosha. The household and
+Gaudiya Ekadashi profiles account for selected skipped or repeated tithis,
+with Gaudiya-specific Arunodaya and Mahadvadashi checks. These calculations
+have grounded regression examples and have not been certified as matching
+every regional or ISKCON calendar. Navratri day-by-day ritual schedules
+are outside the current rule catalog. Precise
+muhurat and parana require a reviewed record, which takes precedence over
+calculation for the exact context. See the rule and catalog seed files for
+current scope.
+
+Prepare a JSON array matching `ReviewedDay` in `reviewed_calendar.py`.
+Each entry includes its context, source and version, reviewer and review date,
+validity deadline, local sunrise and sunset, lunar fields and interval
+boundaries, and verified observances or upcoming occurrences. Use offset-aware
+timestamps for all instants, including next-day parana. Use null when coverage
+is unavailable and an empty list when the source confirms there are no matches.
+
+Validate the file with `python calendar_import.py --check reviewed-days.json`.
+Publish the validated batch with `python calendar_import.py reviewed-days.json`.
+The import is transactional and replaces only matching daily contexts. Keep
+source records and approval evidence in the editorial workflow. Import only
+data authorized for redistribution and reviewed for the exact calendar context.
+Tests use synthetic records only for the import path. Dates in the calculation regression tests are published examples used to check the rules.
+
+### Third-party licensing
+
+The vendored [Drik Panchanga calculation library](https://github.com/bdsatish/drik-panchanga)
+is AGPL-3.0-or-later. [Swiss Ephemeris](https://www.astro.com/swisseph/swephprg.htm)
+has separate AGPL and professional license options. Review the terms of both
+components and the rights to any published calendar data before offering an API
+license. The Maharaj Panchang name does not change those terms.
+
+
+Makar Sankranti uses the Lahiri sidereal Sun's entry into Makara. The same
+astronomical instant can assign the festival to different civil dates for
+different cities. An ingress after sunset is assigned to the next day. The
+API exposes the calculated transit separately from any worship window.

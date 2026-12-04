@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import csv
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-CITY_CSV_PATH = BASE_DIR / "drik-panchanga" / "cities.csv"
+from calendar_db import iter_cities
+
 ISO3166_TAB_PATH = Path("/usr/share/zoneinfo/iso3166.tab")
 ZONE_TAB_PATH = Path("/usr/share/zoneinfo/zone.tab")
 
@@ -59,28 +58,18 @@ def load_cities_index() -> None:
     global _CITIES_INDEX, _COUNTRY_CITY_INDEX
     if _CITIES_INDEX and _COUNTRY_CITY_INDEX:
         return
-    if not CITY_CSV_PATH.exists():
-        raise ValueError("cities.csv not found in drik-panchanga folder")
-
     index: dict[str, list[dict[str, Any]]] = {}
     country_index: dict[str, list[dict[str, Any]]] = {}
-    with CITY_CSV_PATH.open("r", encoding="utf-8") as city_file:
-        reader = csv.reader(city_file, delimiter=":")
-        for row in reader:
-            if len(row) != 4:
-                continue
-            city_name, latitude, longitude, timezone_name = row
-            entry = {
-                "city": city_name,
-                "latitude": float(latitude),
-                "longitude": float(longitude),
-                "timezone_name": timezone_name,
-                "country": country_from_timezone(timezone_name),
-            }
-            key = _normalize(city_name)
-            index.setdefault(key, []).append(entry)
-            country_key = _normalize(entry["country"])
-            country_index.setdefault(country_key, []).append(entry)
+    for city_name, latitude, longitude, timezone_name in iter_cities():
+        entry = {
+            "city": city_name,
+            "latitude": latitude,
+            "longitude": longitude,
+            "timezone_name": timezone_name,
+            "country": country_from_timezone(timezone_name),
+        }
+        index.setdefault(_normalize(city_name), []).append(entry)
+        country_index.setdefault(_normalize(entry["country"]), []).append(entry)
 
     _CITIES_INDEX = index
     _COUNTRY_CITY_INDEX = country_index

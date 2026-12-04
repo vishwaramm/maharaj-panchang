@@ -1,0 +1,634 @@
+[
+  {
+    "id": "utpanna-ekadashi",
+    "name": "Utpanna Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A Vishnu vrat in the waning fortnight of Margashirsha.",
+    "practice": "Set aside time for Vishnu nama japa and follow your household's vrat practice."
+  },
+  {
+    "id": "mokshada-ekadashi",
+    "name": "Mokshada Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A Vishnu vrat associated with Margashirsha and the teaching of the Gita.",
+    "practice": "Keep a copy of the Bhagavad Gita ready for a short reading."
+  },
+  {
+    "id": "gauna-mokshada-ekadashi",
+    "name": "Gauna Mokshada Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "An alternate observance of Mokshada Ekadashi followed in some traditions.",
+    "practice": "Confirm with your temple which Ekadashi date your household follows."
+  },
+  {
+    "id": "vivah-panchami",
+    "name": "Vivah Panchami",
+    "kind": "festival",
+    "tag": "vivah-panchami",
+    "meaning": "Remembers the wedding of Sita and Rama, especially in Mithila and Ayodhya traditions.",
+    "practice": "Read the wedding episode in the Ramcharitmanas with family."
+  },
+  {
+    "id": "gita-jayanti",
+    "name": "Gita Jayanti",
+    "kind": "jayanti",
+    "tag": "gita-jayanti",
+    "meaning": "Commemorates Krishna's teaching to Arjuna at Kurukshetra.",
+    "practice": "Choose a chapter or a few verses of the Bhagavad Gita to read aloud."
+  },
+  {
+    "id": "datta-jayanti",
+    "name": "Dattatreya Jayanti",
+    "kind": "jayanti",
+    "tag": "dattatreya-jayanti",
+    "meaning": "Honors Dattatreya as a teacher and spiritual guide.",
+    "practice": "Set aside time for a prayer or reading from your Datta tradition."
+  },
+  {
+    "id": "margashirsha-purnima",
+    "name": "Margashirsha Purnima",
+    "kind": "sacred-day",
+    "tag": "purnima",
+    "meaning": "The full moon of Margashirsha, a day for prayer and giving in many households.",
+    "practice": "Plan a simple family prayer or an act of dana."
+  },
+  {
+    "id": "makara-sankranti",
+    "name": "Makar Sankranti",
+    "kind": "festival",
+    "tag": "makara-sankranti",
+    "meaning": "A solar observance associated with Surya worship and dana.",
+    "practice": "Consider offering a prayer to Surya and sharing til sweets or a donation."
+  },
+  {
+    "id": "mauni-amavasya",
+    "name": "Mauni Amavasya",
+    "kind": "sacred-day",
+    "tag": "amavasya",
+    "meaning": "A new-moon observance associated with silence, prayer and sacred bathing.",
+    "practice": "Set aside time for quiet japa or contemplation."
+  },
+  {
+    "id": "vasant-panchami",
+    "name": "Basant Panchami",
+    "kind": "festival",
+    "tag": "vasant-panchami",
+    "meaning": "Many Hindustani households honor Saraswati and celebrate learning.",
+    "practice": "Gather a book or musical instrument for a family prayer to Saraswati."
+  },
+  {
+    "id": "maha-shivaratri",
+    "name": "Maha Shivaratri",
+    "kind": "festival",
+    "tag": "maha-shivaratri",
+    "meaning": "A major night of Shiva worship, japa and vigil.",
+    "practice": "Choose a Shiva chant and check your temple's abhishek schedule."
+  },
+  {
+    "id": "holika-dahan",
+    "name": "Holika Dahan",
+    "kind": "festival",
+    "tag": "holika-dahan",
+    "meaning": "The Holi-eve fire recalls Prahlada's devotion and his survival of Holika's fire.",
+    "practice": "Read Prahlada's story and check your mandir's Holika Dahan gathering."
+  },
+  {
+    "id": "holi",
+    "name": "Holi / Phagwah",
+    "kind": "festival",
+    "tag": "holi",
+    "meaning": "Celebrated with colour and devotional song, including Chowtal in Indo-Caribbean communities.",
+    "practice": "Gather family for a Phagwah song or share the Prahlada story with children."
+  },
+  {
+    "id": "chaitra-navratri",
+    "name": "Chaitra Navratri begins",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "The spring Navratri opens a period of worship of Devi.",
+    "practice": "Choose a short Devi prayer or reading you can keep up through Navratri."
+  },
+  {
+    "id": "gangaur",
+    "name": "Gangaur",
+    "kind": "festival",
+    "tag": "gangaur",
+    "meaning": "Celebrates Gauri and Shiva, especially in Rajasthan and nearby communities.",
+    "practice": "Ask about the Gauri songs and offerings customary in your household."
+  },
+  {
+    "id": "rama-navami",
+    "name": "Ram Navami",
+    "kind": "jayanti",
+    "tag": "rama-navami",
+    "meaning": "Celebrates the birth of Rama.",
+    "practice": "Read a passage on Rama's birth or sing a Rama bhajan."
+  },
+  {
+    "id": "hanuman-jayanti",
+    "name": "Hanuman Janmotsav",
+    "kind": "jayanti",
+    "tag": "hanuman-jayanti",
+    "meaning": "Honors Hanuman's devotion and service. Some regions observe his birth on another date.",
+    "practice": "Set aside time for Hanuman Chalisa or a Sundarkand reading."
+  },
+  {
+    "id": "ganga-dussehra",
+    "name": "Ganga Dussehra",
+    "kind": "festival",
+    "tag": "ganga-dussehra",
+    "meaning": "Remembers the descent of Ganga.",
+    "practice": "Share the story of Bhagiratha and make time for prayer or dana."
+  },
+  {
+    "id": "nirjala-ekadashi",
+    "name": "Nirjala Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A Vishnu vrat traditionally associated with Bhima.",
+    "practice": "Choose a devotional reading and follow appropriate fasting guidance from your tradition."
+  },
+  {
+    "id": "guru-purnima",
+    "name": "Guru Purnima",
+    "kind": "sacred-day",
+    "tag": "guru-purnima",
+    "meaning": "Honors gurus and the tradition of Vyasa.",
+    "practice": "Thank a teacher or read a teaching that has helped you."
+  },
+  {
+    "id": "hariyali-teej",
+    "name": "Hariyali Teej",
+    "kind": "vrat",
+    "tag": "hariyali-teej",
+    "meaning": "A monsoon observance honoring Parvati and Shiva.",
+    "practice": "Learn a traditional Teej song or set aside time for prayer."
+  },
+  {
+    "id": "nag-panchami",
+    "name": "Nag Panchami",
+    "kind": "festival",
+    "tag": "nag-panchami",
+    "meaning": "Honors the nagas in many regional Hindu traditions.",
+    "practice": "Ask your elders how your family observes Nag Panchami."
+  },
+  {
+    "id": "raksha-bandhan",
+    "name": "Raksha Bandhan",
+    "kind": "festival",
+    "tag": "raksha-bandhan",
+    "meaning": "A day of blessings and mutual care between siblings.",
+    "practice": "Prepare rakhis, sweets, and time for a family call if you live apart."
+  },
+  {
+    "id": "janmashtami",
+    "name": "Krishna Janmashtami",
+    "kind": "jayanti",
+    "tag": "krishna-janmashtami",
+    "meaning": "Celebrates Krishna's birth with worship, song and readings.",
+    "practice": "Choose a Krishna bhajan or read the birth narrative from Bhagavata Purana, Book 10."
+  },
+  {
+    "id": "hartalika-teej",
+    "name": "Hartalika Teej",
+    "kind": "vrat",
+    "tag": "hartalika-teej",
+    "meaning": "A vrat remembering Parvati's devotion to Shiva.",
+    "practice": "Read the katha used in your family or temple tradition."
+  },
+  {
+    "id": "ganesh-chaturthi",
+    "name": "Ganesh Chaturthi",
+    "kind": "festival",
+    "tag": "ganesh-chaturthi",
+    "meaning": "Honors Ganesha as the remover of obstacles.",
+    "practice": "Set aside time for a Ganesha prayer and check your mandir's program."
+  },
+  {
+    "id": "radha-ashtami",
+    "name": "Radha Ashtami",
+    "kind": "jayanti",
+    "tag": "radha-ashtami",
+    "meaning": "Honors Radha and the devotional traditions of Braj.",
+    "practice": "Choose a Radha-Krishna bhajan to sing or listen to."
+  },
+  {
+    "id": "anant-chaturdashi",
+    "name": "Anant Chaturdashi",
+    "kind": "vrat",
+    "tag": "anant-chaturdashi",
+    "meaning": "Ananta Vishnu is worshipped on this day, which also closes many public Ganesha celebrations.",
+    "practice": "Ask your household about the Anant vrat and its customary offerings."
+  },
+  {
+    "id": "pitru-paksha",
+    "name": "Pitru Paksha begins",
+    "kind": "sacred-day",
+    "tag": "pitru-paksha",
+    "meaning": "Opens the fortnight of remembrance for ancestors.",
+    "practice": "Gather family names and consult your pandit about your family's shraddha date."
+  },
+  {
+    "id": "sarva-pitru-amavasya",
+    "name": "Sarva Pitru Amavasya",
+    "kind": "sacred-day",
+    "tag": "sarva-pitru-amavasya",
+    "meaning": "The closing new moon of Pitru Paksha in many traditions.",
+    "practice": "Set aside time to remember ancestors and confirm any ritual arrangements."
+  },
+  {
+    "id": "sharad-navratri",
+    "name": "Sharad Navratri begins",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "Opens the autumn period of Devi worship.",
+    "practice": "Plan a few evenings for a Devi prayer or scripture reading."
+  },
+  {
+    "id": "durga-ashtami",
+    "name": "Durga Ashtami",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "A principal day of Durga worship during autumn Navratri.",
+    "practice": "Check the timing and custom for your household or mandir observance."
+  },
+  {
+    "id": "maha-navami",
+    "name": "Maha Navami",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "The ninth day of autumn Navratri worship.",
+    "practice": "Prepare for the closing prayers or offerings customary in your community."
+  },
+  {
+    "id": "vijayadashami",
+    "name": "Vijayadashami / Dussehra",
+    "kind": "festival",
+    "tag": "vijayadashami",
+    "meaning": "Honors Durga's victory and, in Ramlila traditions, Rama's victory over Ravana.",
+    "practice": "Watch or read an episode from Ramlila and discuss what it teaches."
+  },
+  {
+    "id": "sharad-purnima",
+    "name": "Sharad Purnima",
+    "kind": "sacred-day",
+    "tag": "purnima",
+    "meaning": "An autumn full-moon observance associated with Krishna and, in some communities, Lakshmi.",
+    "practice": "Ask about the songs, kheer offering, or other customs your family follows."
+  },
+  {
+    "id": "karwa-chauth",
+    "name": "Karwa Chauth",
+    "kind": "vrat",
+    "tag": "karwa-chauth",
+    "meaning": "A North Indian household vrat whose customs include moon sighting.",
+    "practice": "Ask your family about the vrat katha and confirm local moonrise with a trusted calendar."
+  },
+  {
+    "id": "ahoi-ashtami",
+    "name": "Ahoi Ashtami",
+    "kind": "vrat",
+    "tag": "ahoi-ashtami",
+    "meaning": "A North Indian vrat observed by many families for the welfare of children.",
+    "practice": "Prepare the family katha and confirm your household's evening observance."
+  },
+  {
+    "id": "dhanteras",
+    "name": "Dhanteras",
+    "kind": "festival",
+    "tag": "dhanteras",
+    "meaning": "Opens the Diwali sequence with traditions of Dhanvantari, Lakshmi and household worship.",
+    "practice": "Prepare lamps and decide how your household will open the Diwali observances."
+  },
+  {
+    "id": "narak-chaturdashi",
+    "name": "Narak Chaturdashi",
+    "kind": "festival",
+    "tag": "narak-chaturdashi",
+    "meaning": "Part of the Diwali sequence and associated with Krishna's defeat of Narakasura in many traditions.",
+    "practice": "Share the story or prepare lamps according to your household practice."
+  },
+  {
+    "id": "diwali",
+    "name": "Diwali / Lakshmi Puja",
+    "kind": "festival",
+    "tag": "diwali",
+    "meaning": "An evening of lamps and Lakshmi worship. Rama's homecoming is central in many Hindustani communities.",
+    "practice": "Arrange diyas and puja supplies, and read the household Diwali guide."
+  },
+  {
+    "id": "govardhan-puja",
+    "name": "Govardhan Puja / Annakut",
+    "kind": "festival",
+    "tag": "govardhan-puja",
+    "meaning": "Remembers Krishna lifting Govardhan and protecting the people of Braj.",
+    "practice": "Plan an Annakut offering or read the Govardhan episode together."
+  },
+  {
+    "id": "bhai-dooj",
+    "name": "Bhai Dooj",
+    "kind": "festival",
+    "tag": "bhai-dooj",
+    "meaning": "Celebrates sibling bonds through household blessings and the tradition of Yama and Yamuna.",
+    "practice": "Plan a family visit or call and prepare any customary tilak and sweets."
+  },
+  {
+    "id": "chhath-puja",
+    "name": "Chhath Puja",
+    "kind": "festival",
+    "tag": "chhath-puja",
+    "meaning": "A Surya observance especially important in Bihar, eastern Uttar Pradesh and their diaspora.",
+    "practice": "Check the community's arrangements for sunset and sunrise arghya."
+  },
+  {
+    "id": "devutthana-ekadashi",
+    "name": "Dev Uthani Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "Observes Vishnu's awakening at the close of Chaturmas in many traditions.",
+    "practice": "Prepare a Vishnu prayer and check whether your family also observes Tulsi Vivah."
+  },
+  {
+    "id": "tulsi-vivah",
+    "name": "Tulsi Vivah",
+    "kind": "festival",
+    "tag": "tulsi-vivah",
+    "meaning": "Celebrates Tulsi's ceremonial wedding with Vishnu in household traditions.",
+    "practice": "Make time for a Tulsi prayer or check your mandir's Tulsi Vivah program."
+  },
+  {
+    "id": "kartik-purnima",
+    "name": "Kartik Purnima",
+    "kind": "sacred-day",
+    "tag": "purnima",
+    "meaning": "A full-moon observance associated with prayer, bathing, lamps and dana.",
+    "practice": "Plan an act of giving or a simple lamp offering."
+  },
+  {
+    "id": "kalabhairav-jayanti",
+    "name": "Kalabhairav Jayanti",
+    "kind": "jayanti",
+    "tag": "kalabhairav-jayanti",
+    "meaning": "Honors Bhairava as a form of Shiva, with particular significance in Kashi.",
+    "practice": "Choose a Shiva prayer appropriate to your household."
+  },
+  {
+    "id": "pradosh-vrat",
+    "name": "Pradosh Vrat",
+    "kind": "vrat",
+    "tag": "pradosh",
+    "meaning": "A recurring Shiva observance associated with the evening of Trayodashi.",
+    "practice": "Choose a Shiva chant and confirm the date and period with your local Panchang."
+  },
+  {
+    "id": "masik-shivaratri",
+    "name": "Masik Shivaratri",
+    "kind": "vrat",
+    "tag": "masik-shivaratri",
+    "meaning": "A monthly night of Shiva worship.",
+    "practice": "Set aside time for Shiva japa or a reading from your tradition."
+  },
+  {
+    "id": "sankashti",
+    "name": "Sankashti Chaturthi",
+    "kind": "vrat",
+    "tag": "sankashti-chaturthi",
+    "meaning": "A monthly Ganesha observance associated with the waning Chaturthi and moonrise.",
+    "practice": "Confirm local moonrise if your household observes the vrat."
+  },
+  {
+    "id": "amavasya",
+    "name": "Amavasya",
+    "kind": "sacred-day",
+    "tag": "amavasya",
+    "meaning": "A new-moon day that many families observe with remembrance, prayer and dana.",
+    "practice": "Set aside time for remembrance, following your family's custom."
+  },
+  {
+    "id": "purnima",
+    "name": "Purnima",
+    "kind": "sacred-day",
+    "tag": "purnima",
+    "meaning": "A full-moon observance that can include prayer, katha or dana.",
+    "practice": "Choose a family reading or an act of giving."
+  },
+  {
+    "id": "ekadashi",
+    "name": "Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "magha-gupt-navratri",
+    "name": "Magha Gupt Navratri begins",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "The winter Navratri opens a period of Devi worship in Magha.",
+    "practice": "Set aside time for a Devi prayer or consult your tradition about the observance."
+  },
+  {
+    "id": "ashadha-gupt-navratri",
+    "name": "Ashadha Gupt Navratri begins",
+    "kind": "festival",
+    "tag": "navratri",
+    "meaning": "The monsoon Navratri opens a period of Devi worship in Ashadha.",
+    "practice": "Choose a Devi prayer you can continue during Navratri."
+  },
+  {
+    "id": "vinayaka-chaturthi",
+    "name": "Vinayaka Chaturthi",
+    "kind": "vrat",
+    "tag": "vinayaka-chaturthi",
+    "meaning": "A waxing-fortnight observance dedicated to Ganesha.",
+    "practice": "Set aside time for a Ganesha prayer or read a katha from your tradition."
+  },
+  {
+    "id": "kalashtami",
+    "name": "Kalashtami",
+    "kind": "vrat",
+    "tag": "kalashtami",
+    "meaning": "A waning-fortnight Ashtami observance honoring Kala Bhairav.",
+    "practice": "Choose a Bhairav or Shiva prayer and follow your mandir’s custom."
+  },
+  {
+    "id": "kamada-ekadashi",
+    "name": "Kamada Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "varuthini-ekadashi",
+    "name": "Varuthini Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "mohini-ekadashi",
+    "name": "Mohini Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "apara-ekadashi",
+    "name": "Apara Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "yogini-ekadashi",
+    "name": "Yogini Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "devshayani-ekadashi",
+    "name": "Devshayani Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "kamika-ekadashi",
+    "name": "Kamika Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "shravana-putrada-ekadashi",
+    "name": "Shravana Putrada Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "aja-ekadashi",
+    "name": "Aja Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "parsva-ekadashi",
+    "name": "Parsva Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "indira-ekadashi",
+    "name": "Indira Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "papankusha-ekadashi",
+    "name": "Papankusha Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "rama-ekadashi",
+    "name": "Rama Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "saphala-ekadashi",
+    "name": "Saphala Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "pausha-putrada-ekadashi",
+    "name": "Pausha Putrada Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "shattila-ekadashi",
+    "name": "Shattila Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "jaya-ekadashi",
+    "name": "Jaya Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "vijaya-ekadashi",
+    "name": "Vijaya Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "amalaki-ekadashi",
+    "name": "Amalaki Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "papamochani-ekadashi",
+    "name": "Papamochani Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "padmini-ekadashi",
+    "name": "Padmini Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  },
+  {
+    "id": "parama-ekadashi",
+    "name": "Parama Ekadashi",
+    "kind": "vrat",
+    "tag": "ekadashi",
+    "meaning": "A recurring Vishnu vrat with date and parana rules that vary by tradition.",
+    "practice": "Follow your tradition's calendar before planning a fast."
+  }
+]

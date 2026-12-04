@@ -10,3 +10,6 @@ __pycache__
 *.pyd
 *.log
 store-assets
+
+*.sqlite3
+*.sqlite3-*

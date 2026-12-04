@@ -53,3 +53,6 @@ env/
 # config.json
 # *.log
 # *.csv
+
+*.sqlite3
+*.sqlite3-*
